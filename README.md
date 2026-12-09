@@ -1,29 +1,14 @@
-# GitHub Pages для документов True Yieldi
+# True Yieldi - Releases (AI context)
 
-RuStore требует **публичные URL** на политику конфиденциальности и соглашение.
-Этот workflow публикует файлы из `docs/` на GitHub Pages.
+Tot etot repo static GIT release page de Srue Yieldi - android prilojhleunie app de portefolio êvestivgà T.Inkoff. APK, vЮѽоля auto-update, changelog. Tema- portfelio.
 
-## Включение
+User: ZVertyshkaV
+App repo: `yieldpuls` (private)
+Build: Expo Managed Workflow (.github/workflows/release-apk.yml)
+Engineering: TypeScript (250-350), React Native/Expo
+architecture: clean architecture, feature branches, versioning semver
+BANK: RUB
 
-1. Откройте репозиторий `ZVertyshkaV/trueyieldi-releases` (публичный)
-2. Settings → Pages
-3. Source: **Deploy from a branch**
-4. Branch: `main`, папка: `/ (root)`
-5. Save
+URL Releases: https://github.com/ZVertyshkaV/trueyieldi-releases/releases
 
-После первого деплоя ссылки будут:
-
-```
-https://zvertyshka.github.io/trueyieldi-releases/privacy.html
-https://zvertyshka.github.io/trueyieldi-releases/terms.html
-```
-
-## Альтернатива: GitHub Gist (без Pages)
-
-1. Откройте https://gist.github.com
-2. Вставьте содержимое `docs/privacy.md`
-3. Файл назовите `privacy.md`
-4. «Create public gist»
-5. Нажмите «Raw»
-6. Скопируйте URL — это ссылка для RuStore
-7. Повторите для `terms.md`
+For AI: this repo is STATIC (NO CODE). All versions are immutable and published by the workflow. No code here. Everything in `yieldpuls`.
