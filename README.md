@@ -1,14 +1,71 @@
-# True Yieldi - Releases (STATIC, NO CODE)
+<div align="center">
 
-True Yieldi - static GID release page for ALP portfolio de srues.
+# 💰 True Yieldi
 
-User: ZVertyshkaV
-App repo: `yieldpuls` (private)
-Build repo: `trueyieldi-releases` (public)
-Build: Expo Managed Workflow (.github/workflows/release-apk.yml)
-ARCHITECTURE: clean, feature branches, semver
-BANK: RUB
+**Портфель под контролем. Доход — по расчёту.**
 
-URL Releases: https://github.com/ZVertyshkaV/trueyieldi-releases/releases
+Android-приложение для просмотра портфеля Т-Инвестиций: стоимость, доходность, дивиденды и купоны, график, прогноз пассивного дохода.
 
-For AI: This repo is STATIC (NO CODE). All versions are immutable and published by the workflow from `yieldpuls`. Note: NO code here. Everything is in `yieldpuls`.
+[⬇ Скачать последний APK](https://github.com/ZVertyshkaV/trueyieldi-releases/releases/latest/download/TrueYieldi.apk) · [Все версии](https://github.com/ZVertyshkaV/trueyieldi-releases/releases) · [Сайт](https://zvertyshkav.github.io/trueyieldi-releases/)
+
+</div>
+
+---
+
+## 📱 Что умеет
+
+| | |
+|---|---|
+| 📈 **График портфеля** | Линия и свечи, масштаб двумя пальцами, сдвиг окна, стоимость и вложенная сумма |
+| 💰 **Доходность** | Прибыль с покупки, дивидендная доходность, купоны — по бумаге и по портфелю |
+| 🎯 **Цель пассивного дохода** | Прогноз на 12 лет в двух сценариях, прогресс-кольцо, инфляция и пополнения |
+| 📅 **Календарь выплат** | Ближайшие дивиденды и купоны с прогнозом, таблица по годам |
+| 🪙 **Криптовалюта** | Курсы и свечной график монет, справочные данные CoinGecko |
+| 🗂 **Несколько портфелей** | Переключение между счетами по нажатию на название в шапке |
+| 🔒 **Защита** | Токен хранится в зашифрованном виде, вход по коду доступа |
+| 🎨 **Оформление** | Тёмная и светлая темы, стекло, выбор акцентного цвета |
+
+---
+
+## 📦 Версии
+
+Каждая версия — отдельный APK. Установите поверх старой — данные сохранятся.
+
+| Версия | Дата | APK |
+|---|---|---|
+| **2.1.0** | 18.12.2026 | [Скачать](https://github.com/ZVertyshkaV/trueyieldi-releases/releases/tag/v2.1.0) |
+| 2.0.2 | 14.12.2026 | [Скачать](https://github.com/ZVertyshkaV/trueyieldi-releases/releases/tag/v2.0.2) |
+| 2.0.0 | 12.12.2026 | [Скачать](https://github.com/ZVertyshkaV/trueyieldi-releases/releases/tag/v2.0.0) |
+
+> Для установки может понадобиться разрешить «Установку неизвестных приложений» в настройках телефона.
+
+---
+
+## 🛠 Техническая информация
+
+| | |
+|---|---|
+| **Пакет** | `com.vertyshka.trueyieldi` |
+| **Платформа** | Android 7.0+ (minSdk 24) |
+| **Стек** | React Native 0.88 · Expo SDK 58 · TypeScript |
+| **Данные** | Только чтение, токен Т-Инвестиций вводит сам пользователь |
+| **Сборка** | Expo Managed Workflow, `.github/workflows/release-apk.yml` |
+
+Исходный код приложения приватный и находится в `yieldpulse`. Этот репозиторий — **только публичные релизы APK и документы**, кода здесь нет.
+
+---
+
+## 📄 Документы
+
+- [Политика конфиденциальности](https://zvertyshkav.github.io/trueyieldi-releases/privacy.html)
+- [Пользовательское соглашение](https://zvertyshkav.github.io/trueyieldi-releases/terms.html)
+
+---
+
+<div align="center">
+
+**True Yieldi — неофициальный клиент.** Он не связан с Т-Банком и Т-Инвестициями, не заменяет приложение брокера и не даёт инвестиционных рекомендаций. Данные справочные, прогнозы — арифметика, не гарантия доходности.
+
+© 2026 True Yieldi
+
+</div>
