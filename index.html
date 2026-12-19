@@ -1,27 +1,210 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>True Yieldi — документы</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>True Yieldi — True Yieldi: портфель Т-Инвестиций</title>
+<meta name="description" content="True Yieldi — бесплатное Android-приложение для просмотра портфеля Т-Инвестиций: график, доходность, дивиденды, купоны, цель пассивного дохода." />
 <style>
-  body { margin:0; padding:48px 16px; background:#0B0E11; color:#E8EAED;
-         font:16px/1.65 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  main { max-width:520px; margin:0 auto; }
-  h1 { font-size:24px; margin:0 0 24px; }
-  a { display:block; padding:16px; margin-bottom:12px; background:#161A1E;
-      border:1px solid #232A31; border-radius:12px; color:#E8B44C;
-      text-decoration:none; font-weight:600; }
-  a:hover { border-color:#E8B44C; }
-  p { color:#8B95A5; font-size:14px; }
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: #0B0E11; color: #E8EAED;
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    min-height: 100vh;
+  }
+  a { color: #E8B44C; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 22px 18px 40px; }
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #E8B44C; }
+  .brand { font-weight: 700; letter-spacing: .2px; font-size: 17px; }
+  .topnav { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+  .hero { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; }
+  .heroText { flex: 1 1 380px; min-width: 280px; }
+  .pill { display: inline-block; font-size: 12px; padding: 3px 10px; border: 1px solid rgba(232,180,76,.45); border-radius: 999px; color: #E8B44C; letter-spacing: .3px; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 14px 0 12px; font-weight: 800; letter-spacing: -.5px; }
+  h1 span { color: #E8B44C; }
+  .lead { color: #9BA1AA; font-size: 17px; max-width: 540px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 15px; }
+  .btnPrimary { background: #E8B44C; color: #0B0E11; }
+  .btnPrimary:hover { background: #f0c365; text-decoration: none; }
+  .btnGhost { border: 1px solid #2A3038; color: #E8EAED; }
+  .btnGhost:hover { background: #14181D; text-decoration: none; }
+  .meta { color: #6F7680; font-size: 12.5px; margin-top: 12px; }
+  .phone {
+    flex: 0 0 250px; height: 470px; border-radius: 34px; padding: 12px;
+    background: linear-gradient(160deg, #1c2128, #0e1114); border: 1px solid #2A3038;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phoneInner {
+    width: 100%; height: 100%; border-radius: 25px; background: #0B0E11; border: 1px solid #1B2027;
+    display: flex; flex-direction: column; gap: 10px; padding: 14px 12px;
+  }
+  .phTop { display: flex; align-items: center; gap: 8px; }
+  .phLogo { width: 10px; height: 10px; border-radius: 50%; background: #E8B44C; }
+  .phName { font-size: 11px; font-weight: 700; }
+  .phCard { border: 1px solid #1E242C; border-radius: 12px; padding: 10px; background: #0F1318; }
+  .phCap { color: #6F7680; font-size: 9px; text-transform: uppercase; letter-spacing: .8px; }
+  .phSum { font-size: 20px; font-weight: 800; margin-top: 3px; }
+  .phUp { color: #4CC38A; font-size: 10px; font-weight: 700; margin-top: 2px; }
+  .phGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .phMini { border: 1px solid #1E242C; border-radius: 10px; padding: 8px; background: #0F1318; }
+  .phRow { height: 7px; border-radius: 4px; background: #1E242C; margin-top: 6px; }
+  .phRow.w60 { width: 60%; } .phRow.w80 { width: 80%; }
+  section { margin-top: 54px; }
+  h2 { font-size: 23px; margin: 0 0 6px; }
+  .sub { color: #9BA1AA; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card { border: 1px solid #1E242C; background: #0F1318; border-radius: 14px; padding: 16px; }
+  .ic { font-size: 20px; margin-bottom: 8px; }
+  .card h3 { font-size: 15px; margin: 0 0 4px; }
+  .card p { margin: 0; color: #9BA1AA; font-size: 13.5px; }
+  .relList { display: flex; flex-direction: column; gap: 10px; }
+  .rel {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    border: 1px solid #1E242C; background: #0F1318; border-radius: 14px; padding: 14px 16px;
+  }
+  .relTag { font-weight: 800; font-size: 17px; color: #E8B44C; min-width: 60px; }
+  .relInfo { flex: 1 1 200px; min-width: 150px; }
+  .relDate { color: #6F7680; font-size: 12.5px; }
+  .relNotes { color: #9BA1AA; font-size: 12.5px; margin-top: 2px; }
+  .btnSmall { padding: 9px 16px; font-size: 13.5px; border-radius: 10px; }
+  .soon { color: #6F7680; font-size: 12.5px; }
+  .note { border: 1px solid rgba(232,180,76,.35); background: rgba(232,180,76,.06); border-radius: 14px; padding: 14px 16px; color: #C6CBD2; font-size: 13.5px; margin-top: 18px; }
+  footer { margin-top: 56px; border-top: 1px solid #1E242C; padding-top: 18px; color: #6F7680; font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  footer a { color: #9BA1AA; }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+    .topnav { display: none; }
+    .phone { display: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>True Yieldi</h1>
-  <a href="privacy.html">Политика конфиденциальности</a>
-  <a href="terms.html">Пользовательское соглашение</a>
-  <p>Поддержка: vertyshka999@yandex.ru</p>
-</main>
+<div class="wrap">
+  <div class="top">
+    <span class="dot"></span>
+    <span class="brand">True Yieldi</span>
+    <nav class="topnav">
+      <a href="#features">Возможности</a>
+      <a href="#releases">Версии</a>
+      <a href="privacy.html">Конфиденциальность</a>
+      <a href="terms.html">Соглашение</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="heroText">
+      <span class="pill">ANDROID</span>
+      <h1>Портфель под&nbsp;контролем.<br><span>Доход — по&nbsp;расчёту.</span></h1>
+      <p class="lead">True Yieldi показывает ваш портфель Т-Инвестиций: стоимость, доходность, дивиденды и купоны, график, прогноз пассивного дохода и календарь выплат.</p>
+      <div class="actions">
+        <a class="btn btnPrimary" href="https://github.com/ZVertyshkaV/trueyieldi-releases/releases/latest/download/TrueYieldi.apk">⬇ Скачать APK</a>
+        <a class="btn btnGhost" href="https://github.com/ZVertyshkaV/trueyieldi-releases/releases">Все версии</a>
+      </div>
+      <div class="meta" id="meta">Проверьте версию на странице релизов</div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="phoneInner">
+        <div class="phTop"><span class="phLogo"></span><span class="phName">True Yieldi</span></div>
+        <div class="phCard">
+          <div class="phCap">Стоимость портфеля</div>
+          <div class="phSum">1 284 560 ₽</div>
+          <div class="phUp">+12,4% с покупки</div>
+        </div>
+        <div class="phGrid">
+          <div class="phMini"><div class="phCap">Див. доходность</div><div class="phRow w60"></div></div>
+          <div class="phMini"><div class="phCap">Ближайшая выплата</div><div class="phRow w80"></div></div>
+        </div>
+        <div class="phCard" style="flex:1">
+          <div class="phCap">Кривая портфеля</div>
+          <svg viewBox="0 0 210 120" width="100%" height="110" preserveAspectRatio="none">
+            <path d="M4 96 L30 88 L55 91 L80 70 L105 74 L130 52 L155 58 L180 34 L206 26" fill="none" stroke="#4CC38A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M4 96 L30 88 L55 91 L80 70 L105 74 L130 52 L155 58 L180 34 L206 26 L206 120 L4 120 Z" fill="#4CC38A" opacity="0.12"/>
+          </svg>
+        </div>
+        <div class="phCard"><div class="phCap">Цель пассивного дохода</div><div class="phRow w60"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Что внутри</h2>
+    <p class="sub">Приложение только читает данные вашего счёта через токен Т-Инвестиций, который вы вводите сами.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📈</div><h3>График портфеля</h3><p>Линия и свечи, масштаб двумя пальцами, сдвиг окна, текущая стоимость и вложенная сумма.</p></div>
+      <div class="card"><div class="ic">💰</div><h3>Доходность</h3><p>Прибыль с покупки, дивидендная доходность, купоны — по каждой бумаге и по портфелю.</p></div>
+      <div class="card"><div class="ic">🎯</div><h3>Цель пассивного дохода</h3><p>Прогноз на 12 лет в двух сценариях, прогресс-кольцо, инфляция и пополнения.</p></div>
+      <div class="card"><div class="ic">📅</div><h3>Календарь выплат</h3><p>Ближайшие дивиденды и купоны с прогнозом, таблица по годам.</p></div>
+      <div class="card"><div class="ic">🪙</div><h3>Криптовалюта</h3><p>Курсы и свечной график монет, справочные данные CoinGecko.</p></div>
+      <div class="card"><div class="ic">🗂</div><h3>Несколько портфелей</h3><p>Переключение между счетами по нажатию на название в шапке.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Защита</h3><p>Токен хранится в зашифрованном виде, вход по коду доступа.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Оформление</h3><p>Тёмная и светлая темы, стекло, выбор акцентного цвета.</p></div>
+    </div>
+  </section>
+
+  <section id="releases">
+    <h2>Версии</h2>
+    <p class="sub">Каждая версия — отдельный APK. Установите поверх старой — данные сохранятся.</p>
+    <div class="relList" id="relList">
+      <div class="rel">
+        <div class="relTag">…</div>
+        <div class="relInfo"><div class="relDate">Загружаем список версий…</div></div>
+      </div>
+    </div>
+    <div class="note">Для установки может понадобиться разрешить «Установку неизвестных приложений» в настройках телефона. Приложение не опасно и не запрашивает никаких данных, кроме токена, который вы вводите сами.</div>
+  </section>
+
+  <section id="about">
+    <h2>О приложении</h2>
+    <p class="sub">True Yieldi — неофициальный клиент. Он не связан с Т-Банком и Т-Инвестициями, не заменяет приложение брокера и не даёт инвестиционных рекомендаций. Данные справочные, прогнозы — арифметика, не гарантия доходности.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 True Yieldi</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Пользовательское соглашение</a>
+    <a href="https://github.com/ZVertyshkaV/trueyieldi-releases">GitHub</a>
+  </footer>
+</div>
+
+<script>
+// Подгружаем актуальные релизы через публичный API GitHub (без ключа).
+fetch('https://api.github.com/repos/ZVertyshkaV/trueyieldi-releases/releases?per_page=20')
+  .then(function (r) { return r.json(); })
+  .then(function (list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var box = document.getElementById('relList');
+    var meta = document.getElementById('meta');
+    var latest = list[0];
+    var asset = (latest.assets || []).find(function (a) { return /\.apk$/i.test(a.name); });
+    var size = asset ? (asset.size / 1048576).toFixed(1) + ' МБ' : '';
+    if (meta) meta.textContent = 'Последняя версия: ' + latest.tag_name + (size ? ' · ' + size : '') + ' · Android';
+    var html = list.map(function (rel) {
+      var a = (rel.assets || []).find(function (x) { return /\.apk$/i.test(x.name); });
+      var d = new Date(rel.published_at || rel.created_at);
+      var date = d.toLocaleDateString('ru-RU');
+      var notes = (rel.body || '').split('\n').filter(Boolean).slice(0, 2).join(' · ');
+      if (notes.length > 110) notes = notes.slice(0, 110) + '…';
+      return '<div class="rel">' +
+        '<div class="relTag">' + rel.tag_name + '</div>' +
+        '<div class="relInfo"><div class="relDate">' + date + (a ? ' · ' + (a.size / 1048576).toFixed(1) + ' МБ' : '') + '</div>' +
+        (notes ? '<div class="relNotes">' + notes + '</div>' : '') + '</div>' +
+        (a ? '<a class="btn btnPrimary btnSmall" href="' + a.browser_download_url + '">Скачать</a>' : '<span class="soon">нет APK</span>') +
+        '<a class="btn btnGhost btnSmall" href="' + rel.html_url + '">Что нового</a>' +
+        '</div>';
+    }).join('');
+    box.innerHTML = html;
+  })
+  .catch(function () {
+    document.getElementById('relList').innerHTML =
+      '<div class="rel"><div class="relInfo"><div class="relDate">Не удалось загрузить список — откройте страницу релизов на GitHub.</div></div>' +
+      '<a class="btn btnPrimary btnSmall" href="https://github.com/ZVertyshkaV/trueyieldi-releases/releases">Релизы</a></div>';
+  });
+</script>
 </body>
 </html>
